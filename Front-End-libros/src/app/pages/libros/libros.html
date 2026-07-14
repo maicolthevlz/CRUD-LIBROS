@@ -1,0 +1,71 @@
+<h1>CRUD DE LIBROS</h1>
+
+<hr>
+
+<button (click)="nuevoLibro()">
+    Nuevo Libro
+</button>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let libro of libros">
+
+            <td>{{ libro['Id'] }}</td>
+            <td>{{ libro['Titulo'] }}</td>
+            <td>{{ libro['Autor'] }}</td>
+            <td>{{ libro['Precio'] | currency:'COP':'symbol':'1.0-0' }}</td>
+
+            <td>
+
+                <button (click)="editarLibro(libro)">
+                    Editar
+                </button>
+
+                <button (click)="eliminarLibro(libro.Id!)">
+                    Eliminar
+                </button>
+
+            </td>
+
+        </tr>
+
+        <tr *ngIf="libros.length === 0">
+
+            <td colspan="5" style="text-align:center;">
+                No hay libros registrados.
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<br>
+
+<div *ngIf="mostrarFormulario">
+
+    <app-libro-form
+        [libroEditar]="libroEditar"
+        (guardar)="guardarLibro($any($event))">
+    </app-libro-form>
+
+</div>

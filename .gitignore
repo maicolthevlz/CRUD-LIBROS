@@ -1,0 +1,32 @@
+# ====================================================================
+# 💻 BACKEND (.NET / Visual Studio) - Back-End-libros
+# ====================================================================
+# Ignora carpetas de compilación y temporales en cualquier nivel del backend
+**/[Bb]in/
+**/[Oo]bj/
+**/.vs/
+**/*.user
+**/*.suo
+**/*.vbx
+**/*.log
+**/*.vsdx
+
+# ====================================================================
+# 🎨 FRONTEND (Angular / Node) - Front-End-libros
+# ====================================================================
+# Ignora las dependencias pesadas, compilaciones y caché de Angular
+**/node_modules/
+**/.angular/
+**/dist/
+**/.tmp/
+**/.sourcemaps/
+
+# ====================================================================
+# 🛠️ EDITORES Y SISTEMA OPERATIVO
+# ====================================================================
+# Ignora configuraciones locales de VS Code u archivos del sistema
+**/.vscode/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
